@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import EmailButton from "./EmailButton";
 import {
   experience,
   featured,
@@ -92,7 +93,7 @@ function Hero() {
         {profile.role} · {profile.location}
       </p>
       <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-6xl">
-        Hi, I’m {profile.name.split(" ")[0]}. I build apps people actually use.
+        Hi, I’m {profile.name.split(" ")[0]}. {profile.headline}
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-400">{profile.intro}</p>
       <p className="mt-3 text-sm text-stone-400">{profile.education}</p>
@@ -109,9 +110,7 @@ function ContactLinks({ className = "" }: { className?: string }) {
           Resume
         </ButtonLink>
       )}
-      <ButtonLink href={`mailto:${profile.email}`} primary={!profile.resume}>
-        Email me
-      </ButtonLink>
+      <EmailButton email={profile.email} className={buttonClass(!profile.resume)} />
       <ButtonLink href={profile.github}>GitHub</ButtonLink>
       <ButtonLink href={profile.linkedin}>LinkedIn</ButtonLink>
     </div>
@@ -192,11 +191,7 @@ function Footer() {
     <footer id="contact" className="mt-24 border-t border-stone-800 py-16 sm:py-20">
       <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Let’s talk.</h2>
       <p className="mt-3 max-w-xl text-stone-400">
-        I’m looking for software engineering roles. The best way to reach me is{" "}
-        <a href={`mailto:${profile.email}`} className="text-stone-50 underline underline-offset-4">
-          {profile.email}
-        </a>
-        .
+        I’m looking for software engineering roles. Email is the best way to reach me.
       </p>
       <ContactLinks className="mt-8" />
       <p className="mt-16 text-xs text-stone-500">
@@ -209,7 +204,7 @@ function Footer() {
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-8 py-10 sm:py-14">
-      <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.14em] text-stone-500">{label}</h2>
+      <h2 className="mb-8 font-display text-3xl font-medium tracking-tight text-stone-50 sm:text-4xl">{label}</h2>
       {children}
     </section>
   );
@@ -247,17 +242,21 @@ function Links({ links }: { links: { label: string; href: string }[] }) {
   );
 }
 
+function buttonClass(primary?: boolean) {
+  return `inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium transition ${
+    primary
+      ? "bg-stone-50 text-stone-950 hover:bg-stone-300"
+      : "border border-stone-700 bg-stone-900 text-stone-100 hover:border-stone-400"
+  }`;
+}
+
 function ButtonLink({ href, primary, children }: { href: string; primary?: boolean; children: ReactNode }) {
   const external = href.startsWith("http");
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium transition ${
-        primary
-          ? "bg-stone-50 text-stone-950 hover:bg-stone-300"
-          : "border border-stone-700 bg-stone-900 text-stone-100 hover:border-stone-400"
-      }`}
+      className={buttonClass(primary)}
     >
       {children}
     </a>

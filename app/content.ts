@@ -3,8 +3,9 @@
 export const profile = {
   name: "Lithika Anbarasan",
   role: "Software engineer",
+  headline: "I build full-stack web and mobile apps.",
   intro:
-    "I build full-stack web and mobile apps with AI at the core, and I like owning them end to end: the idea, the backend, the UI, and shipping it to real people.",
+    "Lately that means AI-powered products like Scraps, a pantry app for the web and iPhone, and qualify., a resume checker. I like owning a project end to end: the idea, the backend, the UI, and getting it shipped.",
   location: "Los Angeles, CA",
   education: "B.S. Computer Science, UC Davis · 2026",
   email: "jobs.lithika@gmail.com",
