@@ -22,9 +22,12 @@ export default function Home() {
       <Nav />
       <Hero />
 
-      <Section id="work" label="Projects">
+      <Section id="work" label="Featured project">
+        <Featured />
+      </Section>
+
+      <Section id="projects" label="More projects">
         <div className="grid gap-5">
-          <Featured />
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
@@ -119,12 +122,7 @@ function Featured() {
     <article className="overflow-hidden rounded-[28px] border border-stone-800 bg-stone-900">
       <div className="p-6 sm:p-10">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{featured.name}</h3>
-            <span className="rounded-full border border-stone-600 px-2.5 py-0.5 text-xs font-medium text-stone-300">
-              Featured
-            </span>
-          </div>
+          <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{featured.name}</h3>
           <p className="text-sm text-stone-400">{featured.period} · Web + iOS</p>
         </div>
         <p className="mt-3 max-w-2xl text-lg text-stone-400">{featured.tagline}</p>
