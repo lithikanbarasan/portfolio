@@ -167,7 +167,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="rounded-[28px] border border-stone-800 bg-stone-900 p-6 sm:p-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
+        <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{project.name}</h3>
         <p className="text-sm text-stone-400">{project.period}</p>
       </div>
       <p className="mt-2 text-stone-400">{project.tagline}</p>

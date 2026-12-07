@@ -91,6 +91,30 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/lithikanbarasan/qualify" },
     ],
   },
+  {
+    name: "Global Pricing Insights",
+    tagline: "Pricing analytics for a multi-country apparel retailer.",
+    period: "Dec 2026",
+    stack: ["Python", "SQL", "SQLite", "pandas", "pytest", "Tableau"],
+    summary:
+      "A pipeline that validates retail sales data, computes pricing metrics in SQL (price vs. the US by market, markdowns by season, category margins), and feeds an interactive Tableau dashboard and an Excel report.",
+    highlights: [
+      {
+        title: "Checks the data before trusting it",
+        body: "Bad input is rejected before any metric is computed: unknown products or stores, missing exchange rates, discounts entered as 25 instead of 0.25, bad dates. Tests recompute total sales in pandas and confirm the SQL numbers match.",
+      },
+      {
+        title: "Interactive dashboard",
+        body: "Four linked Tableau charts (price map, category heatmap, markdown trend, category performance) with country and season filters. Currently built on synthetic sample data.",
+      },
+    ],
+    links: [
+      {
+        label: "Dashboard",
+        href: "https://public.tableau.com/app/profile/lithika.anbarasan/viz/GlobalPricingInsightsSampleData/GlobalPricingInsightsSampleData",
+      },
+    ],
+  },
 ];
 
 export const experience = [
