@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-// Browser-tab icon: "LA" in Playfair Display, the same font as the name in the nav.
+// Browser-tab icon: black "LA" on a transparent background, in Playfair Display like the name in the nav.
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
@@ -18,11 +18,9 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0c0a09",
-          borderRadius: 14,
-          color: "#fafaf9",
+          color: "#0c0a09",
           fontFamily: "Playfair Display",
-          fontSize: 38,
+          fontSize: 46,
           letterSpacing: -1.5,
           paddingBottom: 4,
         }}
