@@ -1,69 +1,265 @@
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
+import type { ReactNode } from "react";
+import {
+  experience,
+  featured,
+  profile,
+  projects,
+  scrapsScreens,
+  scrapsVideo,
+  skills,
+  type Project,
+} from "./content";
+
+const hasScreenshot = (file: string) => fs.existsSync(path.join(process.cwd(), "public", "scraps", file));
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-5xl px-5 sm:px-8">
+      <Nav />
+      <Hero />
+
+      <Section id="work" label="Featured project">
+        <Featured />
+      </Section>
+
+      <Section id="projects" label="More projects">
+        <div className="grid gap-5">
+          {projects.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </Section>
+
+      <Section id="experience" label="Experience">
+        <ol className="divide-y divide-stone-800 border-y border-stone-800">
+          {experience.map((job) => (
+            <li key={job.org} className="grid gap-2 py-6 sm:grid-cols-[180px_1fr] sm:gap-8">
+              <p className="text-sm text-stone-400 tabular-nums">{job.period}</p>
+              <div>
+                <h3 className="font-medium">
+                  {job.role} <span className="text-stone-400">· {job.org}</span>
+                </h3>
+                <p className="mt-0.5 text-sm text-stone-400">{job.place}</p>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-300">{job.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="skills" label="Skills">
+        <dl className="grid gap-6 sm:grid-cols-2">
+          {skills.map(({ group, items }) => (
+            <div key={group}>
+              <dt className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">{group}</dt>
+              <dd className="mt-3 flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <Tag key={item}>{item}</Tag>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Footer />
+    </main>
+  );
+}
+
+function Nav() {
+  return (
+    <nav className="flex items-center justify-between py-6 text-sm">
+      <a href="#" className="font-display text-lg font-semibold tracking-tight">
+        {profile.name}
+      </a>
+      <div className="hidden gap-6 text-stone-400 sm:flex">
+        <a href="#work" className="hover:text-stone-50">Work</a>
+        <a href="#experience" className="hover:text-stone-50">Experience</a>
+        <a href="#contact" className="hover:text-stone-50">Contact</a>
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <header className="pb-16 pt-14 sm:pb-24 sm:pt-24">
+      <p className="text-sm text-stone-400">
+        {profile.role} · {profile.location}
+      </p>
+      <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-6xl">
+        Hi, I’m {profile.name.split(" ")[0]}. I build apps people actually use.
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-400">{profile.intro}</p>
+      <p className="mt-3 text-sm text-stone-400">{profile.education}</p>
+      <ContactLinks className="mt-8" />
+    </header>
+  );
+}
+
+function ContactLinks({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      {profile.resume && (
+        <ButtonLink href={profile.resume} primary>
+          Resume
+        </ButtonLink>
+      )}
+      <ButtonLink href={`mailto:${profile.email}`} primary={!profile.resume}>
+        Email me
+      </ButtonLink>
+      <ButtonLink href={profile.github}>GitHub</ButtonLink>
+      <ButtonLink href={profile.linkedin}>LinkedIn</ButtonLink>
     </div>
+  );
+}
+
+function Featured() {
+  return (
+    <article className="overflow-hidden rounded-[28px] border border-stone-800 bg-stone-900">
+      <div className="p-6 sm:p-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{featured.name}</h3>
+          <p className="text-sm text-stone-400">{featured.period} · Web + iOS</p>
+        </div>
+        <p className="mt-3 max-w-2xl text-lg text-stone-400">{featured.tagline}</p>
+        <Stack items={featured.stack} className="mt-5" />
+        <Links links={[...featured.links, ...(scrapsVideo ? [{ label: "Watch demo", href: scrapsVideo }] : [])]} />
+      </div>
+
+      <div className="flex gap-4 overflow-x-auto border-y border-stone-800 bg-stone-950 px-6 py-8 sm:px-10">
+        {scrapsScreens.map(({ file, caption }) => (
+          <figure key={file} className="w-[180px] shrink-0 sm:w-[200px]">
+            <div className="relative aspect-[9/19.5] overflow-hidden rounded-[26px] border border-stone-700 bg-stone-800 shadow-lg shadow-black/40">
+              {hasScreenshot(file) ? (
+                <Image src={`/scraps/${file}`} alt={caption} fill sizes="200px" className="object-cover" />
+              ) : (
+                <div className="flex h-full items-center justify-center p-4 text-center text-xs text-stone-400">
+                  Screenshot coming soon
+                </div>
+              )}
+            </div>
+            <figcaption className="mt-3 text-center text-xs text-stone-400">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="p-6 sm:p-10">
+        <p className="max-w-3xl text-[15px] leading-relaxed text-stone-300">{featured.summary}</p>
+        <h4 className="mt-10 text-xs font-medium uppercase tracking-[0.14em] text-stone-500">How it works</h4>
+        <div className="mt-5 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {featured.highlights.map(({ title, body }) => (
+            <div key={title}>
+              <h5 className="font-medium">{title}</h5>
+              <p className="mt-2 text-[15px] leading-relaxed text-stone-400">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="rounded-[28px] border border-stone-800 bg-stone-900 p-6 sm:p-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
+        <p className="text-sm text-stone-400">{project.period}</p>
+      </div>
+      <p className="mt-2 text-stone-400">{project.tagline}</p>
+      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-stone-300">{project.summary}</p>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        {project.highlights.map(({ title, body }) => (
+          <div key={title}>
+            <h4 className="font-medium">{title}</h4>
+            <p className="mt-2 text-[15px] leading-relaxed text-stone-400">{body}</p>
+          </div>
+        ))}
+      </div>
+      <Stack items={project.stack} className="mt-6" />
+      <Links links={project.links} />
+    </article>
+  );
+}
+
+function Footer() {
+  return (
+    <footer id="contact" className="mt-24 border-t border-stone-800 py-16 sm:py-20">
+      <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Let’s talk.</h2>
+      <p className="mt-3 max-w-xl text-stone-400">
+        I’m looking for software engineering roles. The best way to reach me is{" "}
+        <a href={`mailto:${profile.email}`} className="text-stone-50 underline underline-offset-4">
+          {profile.email}
+        </a>
+        .
+      </p>
+      <ContactLinks className="mt-8" />
+      <p className="mt-16 text-xs text-stone-500">
+        © 2026 {profile.name}. Built with Next.js.
+      </p>
+    </footer>
+  );
+}
+
+function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-8 py-10 sm:py-14">
+      <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.14em] text-stone-500">{label}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Stack({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((item) => (
+        <li key={item}>
+          <Tag>{item}</Tag>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Tag({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-block rounded-full border border-stone-800 bg-stone-800/60 px-3 py-1 text-xs text-stone-400">
+      {children}
+    </span>
+  );
+}
+
+function Links({ links }: { links: { label: string; href: string }[] }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-3">
+      {links.map(({ label, href }, i) => (
+        <ButtonLink key={href} href={href} primary={i === 0}>
+          {label} ↗
+        </ButtonLink>
+      ))}
+    </div>
+  );
+}
+
+function ButtonLink({ href, primary, children }: { href: string; primary?: boolean; children: ReactNode }) {
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium transition ${
+        primary
+          ? "bg-stone-50 text-stone-950 hover:bg-stone-300"
+          : "border border-stone-700 bg-stone-900 text-stone-100 hover:border-stone-400"
+      }`}
+    >
+      {children}
+    </a>
   );
 }
