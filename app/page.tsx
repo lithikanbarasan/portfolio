@@ -189,7 +189,7 @@ function ProjectCard({ project }: { project: Project }) {
 function Footer() {
   return (
     <footer id="contact" className="mt-24 border-t border-stone-800 py-16 sm:py-20">
-      <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Let’s talk.</h2>
+      <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Contact Me.</h2>
       <p className="mt-3 max-w-xl text-stone-400">
         I’m looking for software engineering roles. Email is the best way to reach me.
       </p>
