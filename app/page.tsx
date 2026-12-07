@@ -204,7 +204,7 @@ function Footer() {
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-8 py-10 sm:py-14">
-      <h2 className="mb-8 font-display text-3xl font-medium tracking-tight text-stone-50 sm:text-4xl">{label}</h2>
+      <h2 className="mb-8 font-sans text-2xl font-semibold tracking-tight text-stone-400 sm:text-3xl">{label}</h2>
       {children}
     </section>
   );
