@@ -60,8 +60,9 @@ export const featured: Project = {
 // Any that are missing show a placeholder.
 export const scrapsScreens = [
   { file: "pantry.png", caption: "Pantry, sorted by what expires first" },
-  { file: "scan.png", caption: "Scan groceries with your camera" },
-  { file: "recipes.png", caption: "Recipes that use what you have" },
+  { file: "scan.png", caption: "Snap a photo of your groceries" },
+  { file: "review.png", caption: "Gemini finds 20 items to review" },
+  { file: "recipes.png", caption: "Recipes ranked by what you have" },
   { file: "friends.png", caption: "Give extras to friends" },
 ];
 
