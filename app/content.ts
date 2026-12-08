@@ -6,7 +6,7 @@ export const profile = {
   headline: "I build full-stack web and mobile apps.",
   intro:
     "I work across the stack, from React and Next.js on the frontend to Postgres and Python on the backend, with AI built into the core. I like owning a project end to end: the idea, the backend, the UI, and getting it shipped.",
-  location: "Los Angeles, CA",
+  location: "Los Angeles, CA (open to relocating)",
   education: "B.S. Computer Science, UC Davis · 2026",
   email: "jobs.lithika@gmail.com",
   github: "https://github.com/lithikanbarasan",
