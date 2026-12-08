@@ -61,7 +61,7 @@ export const featured: Project = {
 export const scrapsScreens = [
   { file: "pantry.png", caption: "Pantry, sorted by what expires first" },
   { file: "scan.png", caption: "Snap a photo of your groceries" },
-  { file: "review.png", caption: "Gemini finds 20 items to review" },
+  { file: "review.png", caption: "Option to manually edit or review scan" },
   { file: "recipes.png", caption: "Recipes ranked by what you have" },
   { file: "friends.png", caption: "Give extras to friends" },
 ];
