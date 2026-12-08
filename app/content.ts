@@ -31,7 +31,7 @@ export const featured: Project = {
   period: "May 2026 – present",
   stack: ["Next.js", "React Native", "Expo", "TypeScript", "PostgreSQL", "Supabase", "Gemini API", "Docker"],
   summary:
-    "A pantry and food-sharing app with a Next.js website and a native iOS app sharing one Supabase/PostgreSQL backend. Snap a photo of your groceries and they’re added to your pantry; recipes are ranked by what you already have; extras can be given to friends before they go to waste.",
+    "A pantry and food-sharing app with a Next.js website and a native iOS app sharing one Supabase/PostgreSQL backend. Snap a photo of your groceries and they’re added to your pantry. Recipes are ranked by what you already have, and anything extra can go to a friend before it goes to waste.",
   highlights: [
     {
       title: "Photo → pantry with Gemini Vision",
