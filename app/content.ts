@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Lithika Anbarasan",
-  role: "Software engineer",
+  role: "Software Engineer",
   headline: "I build full-stack web and mobile apps.",
   intro:
     "I work across the stack, from React and Next.js on the frontend to Postgres and Python on the backend, with AI built into the core. I like owning a project end to end: the idea, the backend, the UI, and getting it shipped.",
